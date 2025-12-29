@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinBuddy - Your AI-Powered Investment Companion | Coming Soon</title>
+  <meta name="description" content="Track your portfolio, optimize your taxes, and learn from AI-powered insights. FinBuddy is launching soon - join the waitlist for early access.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: #0F0F23;
+      color: #E8E8F5;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    /* Animated background */
+    .bg-animated {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.6;
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    .bg-blob-1 {
+      top: 5rem;
+      left: 2.5rem;
+      width: 18rem;
+      height: 18rem;
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    .bg-blob-2 {
+      bottom: 5rem;
+      right: 2.5rem;
+      width: 24rem;
+      height: 24rem;
+      background: rgba(16, 185, 129, 0.1);
+      animation-delay: 1s;
+    }
+
+    .bg-blob-3 {
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 37.5rem;
+      height: 37.5rem;
+      background: rgba(139, 92, 246, 0.05);
+      animation-delay: 2s;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.05); }
+    }
+
+    /* Content */
+    .content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+    }
+
+    /* Logo */
+    .logo-container {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(26, 26, 53, 0.5);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1rem;
+      padding: 1rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .logo-icon {
+      background: #6366F1;
+      border-radius: 0.75rem;
+      padding: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .robot-icon {
+      width: 2rem;
+      height: 2rem;
+      fill: white;
+    }
+
+    .logo-text {
+      font-size: 1.875rem;
+      font-weight: 700;
+      background: linear-gradient(to right, #6366F1, #8B5CF6, #10B981);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Heading */
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(to right, #6366F1, #8B5CF6, #10B981);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1.25rem;
+      color: rgba(232, 232, 245, 0.7);
+      margin-bottom: 1rem;
+      max-width: 42rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Badge */
+    .launch-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 9999px;
+      padding: 0.75rem 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .sparkle-icon {
+      width: 1.25rem;
+      height: 1.25rem;
+      color: #10B981;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .launch-text {
+      color: #10B981;
+      font-weight: 500;
+    }
+
+    /* Form */
+    .email-form {
+      max-width: 28rem;
+      margin: 0 auto 4rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .input-wrapper {
+      position: relative;
+      flex: 1;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1.25rem;
+      height: 1.25rem;
+      color: rgba(232, 232, 245, 0.4);
+    }
+
+    input[type="email"] {
+      width: 100%;
+      background: #2A2A45;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 0.75rem;
+      padding: 1rem 1rem 1rem 3rem;
+      color: #E8E8F5;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    input[type="email"]:focus {
+      outline: none;
+      ring: 2px;
+      ring-color: rgba(99, 102, 241, 0.5);
+      border-color: #6366F1;
+    }
+
+    input[type="email"]::placeholder {
+      color: rgba(232, 232, 245, 0.4);
+    }
+
+    .submit-btn {
+      background: #6366F1;
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 0.75rem;
+      border: none;
+      font-weight: 500;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .submit-btn:hover {
+      background: rgba(99, 102, 241, 0.9);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .check-icon {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: rgba(232, 232, 245, 0.5);
+      margin-top: 0.75rem;
+    }
+
+    /* Features grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .feature-card {
+      background: rgba(26, 26, 53, 0.5);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      transition: all 0.3s;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+      transform: scale(1.05);
+    }
+
+    .feature-icon {
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      border-radius: 0.75rem;
+      width: 3rem;
+      height: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+
+    .feature-icon svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      color: #6366F1;
+    }
+
+    .feature-title {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-description {
+      font-size: 0.875rem;
+      color: rgba(232, 232, 245, 0.6);
+    }
+
+    /* Disclaimer */
+    .disclaimer {
+      background: rgba(26, 26, 53, 0.3);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      max-width: 42rem;
+      margin: 0 auto;
+    }
+
+    .disclaimer p {
+      font-size: 0.875rem;
+      color: rgba(232, 232, 245, 0.7);
+      line-height: 1.6;
+    }
+
+    .disclaimer strong {
+      color: #E8E8F5;
+    }
+
+    /* Footer badges */
+    .footer-badges {
+      margin-top: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      font-size: 0.875rem;
+      color: rgba(232, 232, 245, 0.5);
+    }
+
+    .badge-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pulse-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      background: #10B981;
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .badge-icon {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    /* Responsive */
+    @media (min-width: 640px) {
+      .form-group {
+        flex-direction: row;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 768px) {
+      h1 {
+        font-size: 3.75rem;
+      }
+
+      .logo-text {
+        font-size: 1.875rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .container {
+        padding: 5rem 1.5rem;
+      }
+
+      h1 {
+        font-size: 4.5rem;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-animated">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+    <div class="bg-blob bg-blob-3"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="container">
+    <div class="content">
+      <!-- Logo -->
+      <div class="logo-container">
+        <div class="logo-icon">
+          <svg class="robot-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="8" width="12" height="10" rx="2"/>
+            <circle cx="9" cy="11" r="1"/>
+            <circle cx="15" cy="11" r="1"/>
+            <path d="M9 14h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <rect x="5" y="5" width="2" height="3" rx="1"/>
+            <rect x="17" y="5" width="2" height="3" rx="1"/>
+            <rect x="11" y="3" width="2" height="5" rx="1"/>
+          </svg>
+        </div>
+        <span class="logo-text">FinBuddy</span>
+      </div>
+
+      <!-- Heading -->
+      <h1>
+        Your AI-Powered<br>
+        <span class="gradient-text">Investment Companion</span>
+      </h1>
+
+      <p class="subtitle">
+        Track your portfolio, optimize your taxes, and learn from AI-powered insights.
+      </p>
+
+      <div class="launch-badge">
+        <svg class="sparkle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+        </svg>
+        <span class="launch-text">Launching Soon</span>
+      </div>
+
+      <!-- Email Form -->
+      <!-- <div class="email-form">
+        <form id="emailForm" class="form-group">
+          <div class="input-wrapper">
+            <svg class="input-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+            <input type="email" id="emailInput" placeholder="Enter your email" required>
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span id="btnText">Get Early Access</span>
+          </button>
+        </form>
+        <p class="form-note">By joining, you agree to receive updates about FinBuddy. No spam.</p>
+      </div> -->
+
+      <!-- Features -->
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+            </svg>
+          </div>
+          <h3 class="feature-title">Portfolio Tracking</h3>
+          <p class="feature-description">Track stocks, ETFs, and crypto in one place</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+            </svg>
+          </div>
+          <h3 class="feature-title">Smart Tax Insights</h3>
+          <p class="feature-description">Automatic return calculations and tax optimization</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+            </svg>
+          </div>
+          <h3 class="feature-title">AI-Powered Insights</h3>
+          <p class="feature-description">Get personalized financial guidance and education</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+            </svg>
+          </div>
+          <h3 class="feature-title">Financial Clarity</h3>
+          <p class="feature-description">Visualize your performance and understand your portfolio</p>
+        </div>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="disclaimer">
+        <p>
+          <strong>Important:</strong> FinBuddy is a portfolio tracking and educational tool. 
+          We do not provide investment advice. All insights are for informational purposes only. 
+          Always consult with a licensed financial advisor for investment decisions.
+        </p>
+      </div>
+
+      <!-- Footer Badges -->
+      <div class="footer-badges">
+        <div class="badge-item">
+          <div class="pulse-dot"></div>
+          <span>Building in public</span>
+        </div>
+        <div class="badge-item">
+          <svg class="badge-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+          </svg>
+          <span>Early access</span>
+        </div>
+        <div class="badge-item">
+          <svg class="badge-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+          </svg>
+          <span>AI-powered insights</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Email form handling
+    const form = document.getElementById('emailForm');
+    const emailInput = document.getElementById('emailInput');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const email = emailInput.value;
+      
+      // Disable button
+      submitBtn.disabled = true;
+      btnText.innerHTML = '<svg class="check-icon" style="width: 1.25rem; height: 1.25rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> You\'re on the list!';
+      
+      // TODO: Send to your backend/email service
+      // Example: await fetch('/api/waitlist', { method: 'POST', body: JSON.stringify({ email }) });
+      console.log('Email submitted:', email);
+      
+      // Store in localStorage for now
+      try {
+        const emails = JSON.parse(localStorage.getItem('waitlist') || '[]');
+        emails.push({ email, timestamp: new Date().toISOString() });
+        localStorage.setItem('waitlist', JSON.stringify(emails));
+      } catch (e) {
+        console.error('Failed to store email', e);
+      }
+      
+      // Reset after 3 seconds
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        btnText.textContent = 'Get Early Access';
+        emailInput.value = '';
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
